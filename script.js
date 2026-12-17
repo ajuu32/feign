@@ -1,3 +1,19 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB3vlNTE3z6WOlu9rB_-7jQ49AGV4CZhEI",
+  authDomain: "feign-36b02.firebaseapp.com",
+  databaseURL: "https://feign-36b02-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "feign-36b02",
+  storageBucket: "feign-36b02.firebasestorage.app",
+  messagingSenderId: "796834805265",
+  appId: "1:796834805265:web:aa20afaf1131f08e8423b0"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const database = getDatabase(firebaseApp);
+const sharedDataRef = ref(database, "feignStats");
 
 (() => {
 "use strict";
@@ -16,22 +32,18 @@ const ROLES = {
 
 const blank = () => ({ players: [], setups: [], results: [] });
 
-let data = load();
+let data = blank();
 let selectedSetup = "";
 let currentMatch = 1;
 let editingResultId = null;
 
-function load() {
-  try {
-    return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") };
-  } catch {
-    return blank();
-  }
-}
-
 function persist() {
-  localStorage.setItem(KEY, JSON.stringify(data));
-  renderAll();
+  set(sharedDataRef, data)
+    .then(() => renderAll())
+    .catch(error => {
+      console.error("Firebase保存エラー:", error);
+      alert("Firebaseへの保存に失敗しました。ネット接続とFirebaseの設定を確認してください。");
+    });
 }
 
 function esc(value) {
@@ -785,10 +797,11 @@ function saveResult() {
     return;
   }
 
-if ($("greenWin").value === "1" && $("redWin").value === "1") {
-  alert("緑・赤の両方を勝利にはできません。");
-  return;
-}
+  if ($("greenWin").value === "1" && $("redWin").value === "1") {
+    alert("緑・赤の両方を勝利にはできません。");
+    return;
+  }
+
   const blueWinners = [
     ...document.querySelectorAll(".blue-win:checked")
   ].map(el => el.value);
@@ -1101,6 +1114,17 @@ document.addEventListener("click", event => {
 
 initDates();
 renderChangePositions();
-renderAll();
+
+// Firebaseの共有データを読み込み、更新があれば全員の画面に反映する
+onValue(sharedDataRef, snapshot => {
+  const shared = snapshot.val();
+  data = shared
+    ? { ...blank(), ...shared }
+    : blank();
+  renderAll();
+}, error => {
+  console.error("Firebase読み込みエラー:", error);
+  alert("Firebaseからデータを読み込めません。Realtime Databaseのルールやネット接続を確認してください。");
+});
 
 })();
