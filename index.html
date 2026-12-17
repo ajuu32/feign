@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>feign集計</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>feign集計</h1>
+    <p>改善案はあじゅうさんへ</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="setupPage">試合・参加者設定</button>
+    <button class="tab" data-page="resultPage">結果入力</button>
+    <button class="tab" data-page="statsPage">統計</button>
+  </nav>
+
+  <main>
+    <section id="setupPage" class="page active">
+      <h2>プレイヤー登録</h2>
+      <div class="panel">
+        <div class="inline">
+          <input id="newPlayerName" placeholder="プレイヤー名">
+          <button id="addPlayer">登録</button>
+        </div>
+        <div id="playerList"></div>
+      </div>
+
+      <h2>試合設定を作成</h2>
+      <div class="panel">
+        <div class="grid">
+          <label>年<input id="year" type="number"></label>
+          <label>月<select id="month"></select></label>
+          <label>日<select id="day"></select></label>
+          <label>試合数<input id="matchCount" type="number" min="1" max="100" value="6"></label>
+          <label>参加者変更回数(同じ日に遅刻などでメンバーが変わった回数)<input id="changeCount" type="number" min="0" max="20" value="0"></label>
+        </div>
+
+        <div id="changePositions"></div>
+        <div id="lineupEditor"></div>
+
+        <button id="createSetup" class="primary">試合設定を登録</button>
+      </div>
+
+      <h2>登録済みの試合設定</h2>
+      <div id="setupList"></div>
+    </section>
+
+    <section id="resultPage" class="page">
+      <h2>結果入力</h2>
+      <div class="panel">
+        <label>試合設定
+          <select id="resultSetup"></select>
+        </label>
+        <div id="resultEditor"></div>
+      </div>
+
+      <h2>登録済みの結果</h2>
+      <div id="resultList"></div>
+    </section>
+
+    <section id="statsPage" class="page">
+      <h2>プレイヤー統計</h2>
+      <div id="statsTable"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
