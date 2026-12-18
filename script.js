@@ -107,17 +107,17 @@ function addPlayer() {
   const name = $("newPlayerName").value.trim();
 
   if (!name) {
-    alert("プレイヤー名を入力してください。");
+    alert("プレイヤー名を入力してください");
     return;
   }
 
   if (data.players.length >= 50) {
-    alert("登録できるプレイヤーは最大50人です。");
+    alert("登録できるプレイヤーは最大50人です");
     return;
   }
 
   if (playerNames().includes(name)) {
-    alert("同じ名前は登録できません。");
+    alert("同じ名前は登録できません");
     return;
   }
 
@@ -134,7 +134,7 @@ function renderPlayers() {
         <button class="small danger" data-delplayer="${p.id}">削除</button>
       </div>
     `).join("")
-    : '<div class="empty">プレイヤーが登録されていません。</div>';
+    : '<div class="empty">プレイヤーが登録されていません</div>';
 }
 
 function renamePlayer(id, input) {
@@ -148,7 +148,7 @@ function renamePlayer(id, input) {
     !newName ||
     data.players.some(p => p.id !== id && p.name === newName)
   ) {
-    alert("空欄または重複した名前には変更できません。");
+    alert("空欄または重複した名前には変更できません");
     input.value = oldName;
     return;
   }
@@ -184,7 +184,7 @@ function deletePlayer(id) {
   const player = data.players.find(p => p.id === id);
   if (!player) return;
 
-  if (!confirm(`${player.name}を削除しますか？試合記録からも削除されます。`)) {
+  if (!confirm(`${player.name}を削除しますか？試合記録からも削除されます`)) {
     return;
   }
 
@@ -214,7 +214,7 @@ function renderChangePositions() {
   $("changePositions").innerHTML = changeCount
     ? `
       <h3>参加者変更位置</h3>
-      <p class="muted">変更する試合の前後を選択してください。</p>
+      <p class="muted">変更する試合の前後を選択してください</p>
       ${Array.from({ length: changeCount }, (_, i) => `
         <label>変更位置 ${i + 1}
           <select class="change-position" data-index="${i}">
@@ -250,13 +250,13 @@ function renderLineupEditor() {
 
   if (positions.some(value => !value)) {
     $("lineupEditor").innerHTML =
-      '<p class="muted">参加者変更位置を選択してください。</p>';
+      '<p class="muted">参加者変更位置を選択してください</p>';
     return;
   }
 
   if (new Set(positions).size !== positions.length) {
     $("lineupEditor").innerHTML =
-      '<p class="muted">変更位置が重複しています。</p>';
+      '<p class="muted">変更位置が重複しています</p>';
     return;
   }
 
@@ -289,7 +289,7 @@ function renderLineupEditor() {
         <p class="muted">${newStart}〜${ends[i + 1]}試合目の参加者</p>
 
         <div class="change-grid">
-          <label>退出する人数
+          <label>減る人数
             <select class="leave-count" data-index="${i}">
               ${optionList(
                 Array.from({ length: 51 }, (_, j) => j),
@@ -299,7 +299,7 @@ function renderLineupEditor() {
             </select>
           </label>
 
-          <label>新しく参加する人数
+          <label>増える人数
             <select class="join-count" data-index="${i}">
               ${optionList(
                 Array.from({ length: 51 }, (_, j) => j),
@@ -353,7 +353,7 @@ function addDuplicateCheck(selector) {
         .filter(Boolean);
 
       if (new Set(values).size !== values.length) {
-        alert("同じプレイヤーを重複して選択できません。");
+        alert("同じプレイヤーを重複して選択できません");
         el.value = "";
       }
     });
@@ -369,7 +369,7 @@ function renderChangePeople(index) {
 
   $("leavePlayers" + index).innerHTML = leaveCount
     ? `
-      <h4>退出するプレイヤー</h4>
+      <h4>減るプレイヤー</h4>
       ${Array.from({ length: leaveCount }, (_, i) => `
         <label>退出 ${i + 1}
           <select class="leave-player" data-change="${index}">
@@ -382,7 +382,7 @@ function renderChangePeople(index) {
 
   $("joinPlayers" + index).innerHTML = joinCount
     ? `
-      <h4>新しく参加するプレイヤー</h4>
+      <h4>増えるプレイヤー</h4>
       ${Array.from({ length: joinCount }, (_, i) => `
         <label>参加 ${i + 1}
           <select class="join-player" data-change="${index}">
@@ -403,28 +403,28 @@ function createSetup() {
     const changeCount = Number($("changeCount").value);
 
     if (!matchCount || matchCount < 1 || matchCount > 100) {
-      throw Error("試合数を1〜100で入力してください。");
+      throw Error("試合数を1以上で入力してください");
     }
 
     const positions = selectedChangeNumbers();
 
     if (positions.length !== changeCount || positions.some(value => !value)) {
-      throw Error("参加者変更位置をすべて選択してください。");
+      throw Error("参加者変更位置をすべて選択してください");
     }
 
     if (new Set(positions).size !== positions.length) {
-      throw Error("参加者変更位置が重複しています。");
+      throw Error("参加者変更位置が重複しています");
     }
 
     const first = [...document.querySelectorAll(".initial-player")]
       .map(el => el.value);
 
     if (!first.length || first.some(value => !value)) {
-      throw Error("最初の参加者をすべて選択してください。");
+      throw Error("1試合目の参加者をすべて選択してください");
     }
 
     if (new Set(first).size !== first.length) {
-      throw Error("最初の参加者が重複しています。");
+      throw Error("参加者が重複しています");
     }
 
     let current = [...first];
@@ -459,18 +459,18 @@ function createSetup() {
       ].map(el => el.value);
 
       if (leave.some(value => !value)) {
-        throw Error(`${positionText}の退出する人を選択してください。`);
+        throw Error(`${positionText}の減る人を選択してください`);
       }
 
       if (join.some(value => !value)) {
-        throw Error(`${positionText}の新しく参加する人を選択してください。`);
+        throw Error(`${positionText}の増える人を選択してください`);
       }
 
       if (
         new Set(leave).size !== leave.length ||
         new Set(join).size !== join.length
       ) {
-        throw Error("退出者または参加者が重複しています。");
+        throw Error("重複しています。");
       }
 
       if (leave.some(name => !current.includes(name))) {
@@ -485,7 +485,7 @@ function createSetup() {
       current.push(...join);
 
       if (new Set(current).size !== current.length) {
-        throw Error("変更後の参加者が重複しています。");
+        throw Error("変更後の参加者が重複しています");
       }
 
       start = newStart;
@@ -508,7 +508,7 @@ function createSetup() {
     });
 
     persist();
-    alert("試合設定を登録しました。");
+    alert("試合設定を登録しました");
 
   } catch (error) {
     alert(error.message);
@@ -530,7 +530,7 @@ function renderSetups() {
         </button>
       </div>
     `).join("")
-    : '<div class="empty">試合設定はまだありません。</div>';
+    : '<div class="empty">試合設定はまだありません</div>';
 }
 
 /* 結果入力 */
@@ -565,7 +565,7 @@ function renderResultEditor() {
   const holder = $("resultEditor");
 
   if (!setup) {
-    holder.innerHTML = '<p class="empty">試合設定を選択してください。</p>';
+    holder.innerHTML = '<p class="empty">試合設定を選択してください</p>';
     return;
   }
 
@@ -589,7 +589,7 @@ function renderResultEditor() {
   }
 
   if (!result && currentMatch > setup.matches) {
-    holder.innerHTML = '<p class="success">すべての試合が登録済みです。</p>';
+    holder.innerHTML = '<p class="success">すべての試合が登録済みです</p>';
     return;
   }
 
@@ -718,7 +718,7 @@ function updateWinnerUI(oldResult = null) {
         ${esc(p.name)}（${esc(p.role || "役職未選択")}）
       </label>
     `).join("")
-    : '<p class="muted">青陣営の参加者はいません。</p>';
+    : '<p class="muted">青陣営の参加者はいません</p>';
 
   document.querySelectorAll(".blue-win").forEach(el => {
     el.addEventListener("change", () => updateGhostUI(oldVictims));
@@ -770,7 +770,7 @@ function updateGhostUI(oldVictims = []) {
         .filter(v => v && v !== "なし");
 
       if (new Set(values).size !== values.length) {
-        alert("道連れ先は重複できません。");
+        alert("道連れ先は重複できません");
         el.value = "なし";
       }
     });
@@ -781,24 +781,24 @@ function saveResult() {
   const setup = getSetup(selectedSetup);
 
   if (!setup) {
-    alert("試合設定を選択してください。");
+    alert("試合設定を選択してください");
     return;
   }
 
   const players = getSelectedPlayers();
 
   if (!players.length || players.some(p => !p.faction || !p.role)) {
-    alert("全員の陣営と役職を選択してください。");
+    alert("全員の陣営と役職を選択してください");
     return;
   }
 
   if ($("greenWin").value === "" || $("redWin").value === "") {
-    alert("緑・赤陣営の勝敗を選択してください。");
+    alert("緑・赤陣営の勝敗を選択してください");
     return;
   }
 
   if ($("greenWin").value === "1" && $("redWin").value === "1") {
-    alert("緑・赤の両方を勝利にはできません。");
+    alert("緑・赤の両方を勝利にはできません");
     return;
   }
 
@@ -830,11 +830,11 @@ function saveResult() {
     const index = data.results.findIndex(r => r.id === editingResultId);
     data.results[index] = resultData;
     editingResultId = null;
-    alert("試合結果を変更しました。");
+    alert("試合結果を変更しました");
   } else {
     data.results.push(resultData);
     currentMatch++;
-    alert("試合結果を登録しました。");
+    alert("試合結果を登録しました");
   }
 
   persist();
@@ -904,7 +904,7 @@ function renderResultList() {
         </div>
       </div>
     `).join("")
-    : '<div class="empty">登録済みの結果はありません。</div>';
+    : '<div class="empty">登録済みの結果はありません</div>';
 }
 
 /* 統計 */
@@ -1005,7 +1005,7 @@ function stats() {
         </table>
       </div>
     `
-    : '<div class="empty">統計データがありません。</div>';
+    : '<div class="empty">統計データがありません</div>';
 }
 
 /* 画面更新 */
