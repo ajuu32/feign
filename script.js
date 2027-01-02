@@ -216,7 +216,7 @@ const sharedDataRef = ref(db, "feignStats");
     }
 
     if (data.players.length >= 50) {
-      return alert("登録できるプレイヤーは最大50人です");
+      return alert("そんな人数多くなるの?");
     }
 
     if (playerNames().includes(name)) {
@@ -269,7 +269,7 @@ const sharedDataRef = ref(db, "feignStats");
         p.id !== id && p.name === newName
       )
     ) {
-      alert("空欄または重複した名前には変更できません");
+      alert("空欄や重複した名前には変更できません");
       input.value = oldName;
       return;
     }
@@ -342,7 +342,7 @@ const sharedDataRef = ref(db, "feignStats");
     if (!player) return;
 
     if (!confirm(
-      `${player.name}を削除しますか？試合記録からも削除されます`
+      `${player.name}を削除しますか？統計からも削除されます`
     )) {
       return;
     }
@@ -554,7 +554,7 @@ const sharedDataRef = ref(db, "feignStats");
     const old = selectedSetup;
 
     $("resultSetup").innerHTML =
-      '<option value="">試合設定を選択</option>' +
+      '<option value="">試合を選択</option>' +
       data.setups.map(setup => `
         <option value="${setup.id}">
           ${esc(setup.date)}
@@ -574,7 +574,7 @@ const sharedDataRef = ref(db, "feignStats");
 
     if (!setup) {
       holder.innerHTML =
-        '<p class="empty">試合設定を選択してください</p>';
+        '<p class="empty">試合を選択してください</p>';
       return;
     }
 
@@ -584,7 +584,7 @@ const sharedDataRef = ref(db, "feignStats");
 
     if (isSetupFinished(setup) && !result) {
       holder.innerHTML =
-        '<p class="success">この試合設定は最終戦まで登録済みです。</p>';
+        '<p class="success">この日の試合は最終戦まで登録済みです。</p>';
       return;
     }
 
@@ -1278,7 +1278,7 @@ const sharedDataRef = ref(db, "feignStats");
 
       alert(
         resultData.isFinal
-          ? "最終戦を登録しました。この試合設定は終了です。"
+          ? "最終戦を登録しました。この日の試合はこれで終了です"
           : "試合結果を登録しました"
       );
     }
